@@ -1,0 +1,119 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { EventSearch } from "@/components/events/EventSearch";
+import { Button } from "@/components/ui/Button";
+
+const HEADLINE = ["Discover Events", "Around the World."];
+
+const HERO_SLIDES = [
+  "/preview/hero-concert.jpg",
+  "/preview/hero-festival.jpg",
+  "/preview/hero-live.jpg",
+  "/preview/hero-comedy.jpg",
+];
+
+export function HomeHero({
+  title,
+  description,
+}: {
+  title?: string;
+  description?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  const [slide, setSlide] = useState(0);
+  const headline = title
+    ? title.split(/(?<=\.)\s+/).filter(Boolean)
+    : HEADLINE;
+  const copy =
+    description ||
+    "Explore concerts, music festivals, live shows and unforgettable entertainment experiences happening across the globe.";
+
+  useEffect(() => {
+    if (reduceMotion) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 5500);
+
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
+
+  return (
+    <section className="relative min-h-[78vh] overflow-hidden">
+      <div className="absolute inset-0">
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={HERO_SLIDES[slide]}
+            className="absolute inset-0"
+            initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Image
+              src={HERO_SLIDES[slide]}
+              alt=""
+              fill
+              preload={slide === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-black/62" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black" />
+      </div>
+
+      <div className="relative mx-auto flex min-h-[78vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+        <h1 className="text-5xl font-semibold tracking-tight text-white sm:text-7xl">
+          {headline.map((line, index) => (
+            <motion.span
+              key={line}
+              className="block"
+              initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12 + index * 0.12, duration: 0.7 }}
+            >
+              {line}
+            </motion.span>
+          ))}
+        </h1>
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="mt-6 max-w-2xl text-base leading-7 sm:text-lg"
+        >
+          {copy}
+        </motion.p>
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <Button href="/events">Explore Events</Button>
+          <Button href="/events" variant="secondary">
+            Browse Locations
+          </Button>
+        </motion.div>
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.7 }}
+          className="mt-8 w-full max-w-xl"
+        >
+          <EventSearch />
+          <p className="mt-3 text-xs leading-5">
+            Search by event, artist, venue, city, or country.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
