@@ -54,12 +54,12 @@ export function CategoryGrid({
                 className={`object-cover ${art.position} transition-transform duration-700 group-hover:scale-105`}
               />
               <div className="absolute inset-0 bg-black/45" />
-              <div className="relative flex min-h-[168px] items-center justify-center px-4 py-6 text-center sm:min-h-[196px] sm:px-5">
+              <div className="relative flex min-h-[168px] items-center justify-center px-2 py-6 text-center sm:min-h-[196px] sm:px-5">
                 <span
                   className={`font-display max-w-full font-semibold leading-tight text-white uppercase opacity-90 ${
                     category.name.length > 12
-                      ? "text-lg tracking-[0.12em] sm:text-xl"
-                      : "text-2xl tracking-[0.18em] sm:text-[1.65rem]"
+                      ? "text-[0.68rem] tracking-[0.06em] sm:text-xl sm:tracking-[0.12em]"
+                      : "text-sm tracking-[0.1em] sm:text-[1.65rem] sm:tracking-[0.18em]"
                   }`}
                 >
                   {category.name}
