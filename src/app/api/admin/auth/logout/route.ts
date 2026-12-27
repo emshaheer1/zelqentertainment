@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { jsonOk } from "@/lib/api/http";
 import {
-  ADMIN_MFA_COOKIE,
   ADMIN_SESSION_COOKIE,
   adminCookieOptions,
 } from "@/lib/auth/cookies";
@@ -20,6 +19,5 @@ export async function POST() {
 
   const store = await cookies();
   store.set(ADMIN_SESSION_COOKIE, "", adminCookieOptions(0));
-  store.set(ADMIN_MFA_COOKIE, "", adminCookieOptions(0));
   return jsonOk({ ok: true });
 }

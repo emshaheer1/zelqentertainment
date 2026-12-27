@@ -6,10 +6,6 @@ export const adminLoginSchema = z.object({
   password: z.string().min(8).max(200),
 });
 
-export const adminMfaCodeSchema = z.object({
-  code: z.string().trim().min(6).max(20),
-});
-
 export const strongAdminPasswordSchema = z
   .string()
   .min(12)
@@ -17,9 +13,3 @@ export const strongAdminPasswordSchema = z
   .refine(isStrongAdminPassword, {
     message: "Use at least 12 characters with upper, lower, and a number.",
   });
-
-export const adminRecoverSchema = z.object({
-  email: z.email(),
-  backupCode: z.string().trim().min(8).max(20),
-  password: strongAdminPasswordSchema,
-});

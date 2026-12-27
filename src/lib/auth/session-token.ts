@@ -15,13 +15,6 @@ export type SessionPayload = {
   exp: number;
 };
 
-export type MfaPayload = {
-  userId: string;
-  email: string;
-  purpose: "enroll" | "verify";
-  exp: number;
-};
-
 function sign(value: string) {
   return createHmac("sha256", getSessionSecret()).update(value).digest("base64url");
 }
@@ -57,30 +50,6 @@ export function readSessionToken(token: string | undefined) {
     return null;
   }
   return payload;
-}
-
-export function readMfaToken(token: string | undefined) {
-  const payload = decodeSigned<MfaPayload>(token);
-  if (!payload?.userId || !payload.email || payload.exp < Date.now()) {
-    return null;
-  }
-  if (payload.purpose !== "enroll" && payload.purpose !== "verify") {
-    return null;
-  }
-  return payload;
-}
-
-export function createMfaToken(
-  userId: string,
-  email: string,
-  purpose: "enroll" | "verify",
-) {
-  return encodeSigned({
-    userId,
-    email,
-    purpose,
-    exp: Date.now() + 1000 * 60 * 10,
-  });
 }
 
 export function splitSessionId(sid: string) {

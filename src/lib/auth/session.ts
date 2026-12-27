@@ -5,19 +5,17 @@ import { cookies } from "next/headers";
 import { query } from "@/lib/db";
 import { hashToken } from "@/lib/auth/secret-box";
 import {
-  ADMIN_MFA_COOKIE,
   ADMIN_SESSION_COOKIE,
   ADMIN_SESSION_MAX_AGE,
 } from "@/lib/auth/cookies";
 import {
   encodeSigned,
-  readMfaToken,
   readSessionToken,
   splitSessionId,
 } from "@/lib/auth/session-token";
 
-export { ADMIN_MFA_COOKIE, ADMIN_SESSION_COOKIE };
-export { createMfaToken, readMfaToken, readSessionToken } from "@/lib/auth/session-token";
+export { ADMIN_SESSION_COOKIE };
+export { readSessionToken } from "@/lib/auth/session-token";
 
 export async function createAdminSession(userId: string, email: string) {
   const sid = randomUUID();
@@ -74,12 +72,6 @@ export async function getAdminSession() {
     [parts.id],
   );
   return payload;
-}
-
-export async function getPendingMfa() {
-  await io();
-  const store = await cookies();
-  return readMfaToken(store.get(ADMIN_MFA_COOKIE)?.value);
 }
 
 export async function revokeCurrentSession() {

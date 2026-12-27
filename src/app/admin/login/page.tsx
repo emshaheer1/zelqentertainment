@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { requireAdmin } from "@/lib/auth/admin";
-import { getPendingMfa } from "@/lib/auth/session";
 import { BRAND_NAME } from "@/lib/brand";
 
 async function AdminLoginGate() {
@@ -11,7 +10,6 @@ async function AdminLoginGate() {
   if (admin) {
     redirect("/admin");
   }
-  const pendingMfa = await getPendingMfa();
 
   return (
     <main className="flex min-h-full items-center justify-center bg-black px-4 py-16">
@@ -22,15 +20,7 @@ async function AdminLoginGate() {
         <p className="mt-3 text-sm leading-6 text-white">
           Use your {BRAND_NAME} administrator account to open the dashboard.
         </p>
-        <AdminLoginForm
-          initialStep={
-            pendingMfa?.purpose === "enroll"
-              ? "enroll"
-              : pendingMfa?.purpose === "verify"
-                ? "verify"
-                : "password"
-          }
-        />
+        <AdminLoginForm />
       </div>
     </main>
   );

@@ -14,16 +14,15 @@ export const requireAdmin = cache(async function requireAdmin() {
     email: string;
     role: string;
     is_active: boolean;
-    mfa_enabled: boolean;
   }>(
-    `select user_id, email, role, is_active, mfa_enabled
+    `select user_id, email, role, is_active
      from public.admin_users
      where user_id = $1`,
     [session.userId],
   );
 
   const admin = result.rows[0];
-  if (!admin || !admin.is_active || !admin.mfa_enabled) {
+  if (!admin || !admin.is_active) {
     return null;
   }
   return admin;

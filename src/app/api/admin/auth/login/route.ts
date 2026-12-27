@@ -2,11 +2,11 @@ import { cookies } from "next/headers";
 import { jsonError, jsonOk } from "@/lib/api/http";
 import { verifyPassword } from "@/lib/auth/password";
 import {
-  ADMIN_MFA_COOKIE,
-  ADMIN_MFA_MAX_AGE,
+  ADMIN_SESSION_COOKIE,
+  ADMIN_SESSION_MAX_AGE,
   adminCookieOptions,
 } from "@/lib/auth/cookies";
-import { createMfaToken } from "@/lib/auth/session";
+import { createAdminSession } from "@/lib/auth/session";
 import {
   getRequestIp,
   isLoginThrottled,
@@ -37,9 +37,8 @@ export async function POST(request: Request) {
     email: string;
     encrypted_password: string;
     is_active: boolean;
-    mfa_enabled: boolean;
   }>(
-    `select u.id, u.email, u.encrypted_password, a.is_active, a.mfa_enabled
+    `select u.id, u.email, u.encrypted_password, a.is_active
      from auth.users u
      join public.admin_users a on a.user_id = u.id
      where lower(u.email) = lower($1)`,
@@ -59,19 +58,13 @@ export async function POST(request: Request) {
   }
 
   await recordLoginAttempt(parsed.data.email, ip, true);
-  await writeAuthAudit(user.id, "login.password_ok", { ip });
-
-  const purpose = user.mfa_enabled ? "verify" : "enroll";
   const store = await cookies();
   store.set(
-    ADMIN_MFA_COOKIE,
-    createMfaToken(user.id, user.email, purpose),
-    adminCookieOptions(ADMIN_MFA_MAX_AGE),
+    ADMIN_SESSION_COOKIE,
+    await createAdminSession(user.id, user.email),
+    adminCookieOptions(ADMIN_SESSION_MAX_AGE),
   );
+  await writeAuthAudit(user.id, "login.success", { ip });
 
-  return jsonOk({
-    ok: true,
-    mfaRequired: user.mfa_enabled,
-    mfaEnrollmentRequired: !user.mfa_enabled,
-  });
+  return jsonOk({ ok: true });
 }
