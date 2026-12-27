@@ -41,7 +41,7 @@ async function NewsArticle({
         <p className="mt-3 text-sm text-white">
           {article.author} · {article.dateLabel}
         </p>
-        <div className="relative mt-8 h-[240px] overflow-hidden rounded-[1.6rem] border border-white/10 sm:h-[320px]">
+        <div className="relative mt-8 h-[240px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-black sm:h-[320px]">
           <Image
             src={article.image}
             alt=""

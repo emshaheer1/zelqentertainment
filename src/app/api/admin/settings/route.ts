@@ -1,6 +1,10 @@
 import { jsonError, jsonOk } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/auth/admin";
-import { listSiteSettings, saveSiteSetting } from "@/lib/queries/cms";
+import {
+  listSiteSettings,
+  preserveHomepageHeroSlides,
+  saveSiteSetting,
+} from "@/lib/queries/cms";
 import { settingsWriteSchema } from "@/lib/validation/cms";
 
 export async function GET() {
@@ -14,6 +18,10 @@ export async function POST(request: Request) {
   if (!admin) return jsonError("Unauthorized", 401);
   const parsed = settingsWriteSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return jsonError("Invalid settings payload", 400);
-  await saveSiteSetting(parsed.data.key, parsed.data.value, admin.user_id);
+  const value =
+    parsed.data.key === "homepage"
+      ? await preserveHomepageHeroSlides(parsed.data.value)
+      : parsed.data.value;
+  await saveSiteSetting(parsed.data.key, value, admin.user_id);
   return jsonOk({ ok: true });
 }

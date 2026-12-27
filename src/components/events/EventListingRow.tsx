@@ -20,9 +20,7 @@ function VerifiedBadge() {
 function EventThumb({ event }: { event: CatalogEvent }) {
   return (
     <span
-      className={`relative block shrink-0 overflow-hidden bg-black ${
-        event.posterUrl ? "" : `bg-gradient-to-br ${event.posterTone}`
-      }`}
+      className="relative block shrink-0 overflow-hidden bg-black"
       style={{ width: 132, height: 176 }}
     >
       {event.posterUrl ? (

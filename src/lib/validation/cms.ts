@@ -96,6 +96,11 @@ export const homepageImageWriteSchema = z.object({
   imagePath: z.string().trim().max(240).optional().nullable(),
 });
 
+export const homepageHeroWriteSchema = z.object({
+  type: z.literal("hero"),
+  slides: z.array(z.string().trim().min(1).max(240)).min(1).max(8),
+});
+
 export const mediaUpdateSchema = z.object({
   originalName: z.string().trim().min(1).max(180).optional(),
   altText: z.string().trim().max(240).optional().nullable(),

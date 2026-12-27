@@ -7,7 +7,7 @@ export default function AdminHomepagePicturesPage() {
       <AdminPageHeader
         eyebrow="Homepage"
         title="Homepage pictures"
-        description="Change pictures for Browse by category, Popular destinations, and Entertainment news. Upload files in the Media Library first, then choose them here."
+        description="Change hero background pictures, plus Browse by category, Popular destinations, and Entertainment news. Hero pictures should be landscape, ideally 1920 × 1080 px, and each file must be 5 MB or smaller."
       />
       <HomepagePicturesManager />
     </main>

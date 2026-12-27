@@ -5,25 +5,24 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EventSearch } from "@/components/events/EventSearch";
 import { Button } from "@/components/ui/Button";
+import { DEFAULT_HERO_SLIDES } from "@/lib/site-content";
 
 const HEADLINE = ["Discover Events", "Around the World."];
-
-const HERO_SLIDES = [
-  "/preview/hero-concert.jpg",
-  "/preview/hero-festival.jpg",
-  "/preview/hero-live.jpg",
-  "/preview/hero-comedy.jpg",
-];
 
 export function HomeHero({
   title,
   description,
+  slides,
 }: {
   title?: string;
   description?: string;
+  slides?: string[];
 }) {
   const reduceMotion = useReducedMotion();
   const [slide, setSlide] = useState(0);
+  const heroSlides =
+    slides && slides.length > 0 ? slides : [...DEFAULT_HERO_SLIDES];
+  const currentSlide = heroSlides[slide % heroSlides.length] ?? heroSlides[0];
   const headline = title
     ? title.split(/(?<=\.)\s+/).filter(Boolean)
     : HEADLINE;
@@ -32,23 +31,27 @@ export function HomeHero({
     "Explore concerts, music festivals, live shows and unforgettable entertainment experiences happening across the globe.";
 
   useEffect(() => {
-    if (reduceMotion) {
+    setSlide(0);
+  }, [heroSlides.join("|")]);
+
+  useEffect(() => {
+    if (reduceMotion || heroSlides.length < 2) {
       return;
     }
 
     const timer = window.setInterval(() => {
-      setSlide((current) => (current + 1) % HERO_SLIDES.length);
+      setSlide((current) => (current + 1) % heroSlides.length);
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, [heroSlides.length, reduceMotion]);
 
   return (
-    <section className="relative min-h-[78vh] overflow-hidden">
+    <section className="relative min-h-[78vh] overflow-hidden bg-black">
       <div className="absolute inset-0">
         <AnimatePresence mode="sync">
           <motion.div
-            key={HERO_SLIDES[slide]}
+            key={currentSlide}
             className="absolute inset-0"
             initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -56,7 +59,7 @@ export function HomeHero({
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src={HERO_SLIDES[slide]}
+              src={currentSlide}
               alt=""
               fill
               preload={slide === 0}

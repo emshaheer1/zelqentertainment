@@ -55,6 +55,37 @@ Content on this website may not be copied or republished without permission, exc
   },
 };
 
+export const DEFAULT_HERO_SLIDES = [
+  "/preview/hero-concert.jpg",
+  "/preview/hero-festival.jpg",
+  "/preview/hero-live.jpg",
+  "/preview/hero-comedy.jpg",
+] as const;
+
+export const HERO_SLIDE_LIMIT = 8;
+
+export function parseHeroSlides(value: unknown): string[] {
+  if (!value || typeof value !== "object") {
+    return [];
+  }
+
+  const slides = (value as { heroSlides?: unknown }).heroSlides;
+  if (!Array.isArray(slides)) {
+    return [];
+  }
+
+  return slides
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, HERO_SLIDE_LIMIT);
+}
+
+export function resolveHeroSlides(value: unknown): string[] {
+  const slides = parseHeroSlides(value);
+  return slides.length > 0 ? slides : [...DEFAULT_HERO_SLIDES];
+}
+
 export function mergeSetting<T extends Record<string, string>>(
   defaults: T,
   value: unknown,

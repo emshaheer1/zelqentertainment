@@ -122,7 +122,7 @@ export function NewsDesk({ articles }: { articles: CatalogArticle[] }) {
         </motion.div>
 
         <motion.div
-          className="relative min-h-[240px] overflow-hidden sm:min-h-[320px]"
+          className="relative min-h-[240px] overflow-hidden bg-black sm:min-h-[320px]"
           initial={reduceMotion ? false : "hidden"}
           whileInView="show"
           viewport={{ once: true, amount: 0.35 }}
@@ -216,7 +216,7 @@ export function NewsDesk({ articles }: { articles: CatalogArticle[] }) {
                       transition={{ duration: 0.45, ease: EASE }}
                     />
                   </div>
-                  <div className="relative hidden h-[88px] overflow-hidden rounded-xl sm:block">
+                  <div className="relative hidden h-[88px] overflow-hidden rounded-xl bg-black sm:block">
                     <Image
                       src={article.image}
                       alt=""

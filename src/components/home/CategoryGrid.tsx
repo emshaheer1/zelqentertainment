@@ -44,7 +44,7 @@ export function CategoryGrid({
           <StaggerItem key={category.slug}>
             <Link
               href={`/events?category=${encodeURIComponent(category.slug)}`}
-              className="group relative block min-h-[168px] overflow-hidden rounded-[1.6rem] border border-white/10 sm:min-h-[196px]"
+              className="group relative block min-h-[168px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-black sm:min-h-[196px]"
             >
               <Image
                 src={image}

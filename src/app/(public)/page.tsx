@@ -9,6 +9,7 @@ import { NewsDesk } from "@/components/home/NewsDesk";
 import { StayInformedSection } from "@/components/home/StayInformedSection";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { mediaUrl } from "@/lib/media";
 import {
   getCatalogArticles,
   getCatalogDestinations,
@@ -32,7 +33,13 @@ async function HomeContent() {
 
   return (
     <main>
-      <HomeHero title={settings.heroTitle} description={settings.heroDescription} />
+      <HomeHero
+        title={settings.heroTitle}
+        description={settings.heroDescription}
+        slides={settings.heroSlides
+          .map((slide) => mediaUrl(slide))
+          .filter((slide): slide is string => Boolean(slide))}
+      />
       <CityMarquee cities={destinations.map((item) => item.name)} />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">

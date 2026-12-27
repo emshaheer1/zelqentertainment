@@ -39,9 +39,7 @@ export function EventPoster({
     return (
       <motion.div
         className={`relative overflow-hidden rounded-[1.6rem] bg-black ${
-          event.posterUrl
-            ? ""
-            : `min-h-[280px] bg-gradient-to-br sm:min-h-[420px] ${event.posterTone}`
+          event.posterUrl ? "" : "min-h-[280px] sm:min-h-[420px]"
         }`}
         whileHover={reduceMotion ? undefined : { scale: 1.01 }}
         transition={{ duration: 0.35 }}
@@ -62,7 +60,7 @@ export function EventPoster({
 
   return (
     <motion.div
-      className={`relative aspect-[16/10] overflow-hidden rounded-[1.6rem] bg-gradient-to-br ${event.posterTone}`}
+      className="relative aspect-[16/10] overflow-hidden rounded-[1.6rem] bg-black"
       whileHover={reduceMotion ? undefined : { scale: 1.015 }}
       transition={{ duration: 0.35 }}
     >

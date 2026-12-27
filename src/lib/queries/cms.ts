@@ -1,6 +1,12 @@
 import "server-only";
 import { query } from "@/lib/db";
 import { hashPassword } from "@/lib/auth/password";
+import {
+  DEFAULT_SITE_CONTENT,
+  mergeSetting,
+  parseHeroSlides,
+  resolveHeroSlides,
+} from "@/lib/site-content";
 
 async function writeAudit(
   actorUserId: string,
@@ -1020,11 +1026,40 @@ export async function listHomepagePictureTargets() {
     ),
   ]);
 
+  const homepage = await query<{ value: unknown }>(
+    `select value from public.site_settings where key = 'homepage'`,
+  );
+
   return {
     categories: categories.rows,
     destinations: destinations.rows,
     articles: articles.rows,
+    heroSlides: resolveHeroSlides(homepage.rows[0]?.value),
   };
+}
+
+export async function saveHomepageHeroSlides(
+  slides: string[],
+  actorUserId: string,
+) {
+  const existing = await query<{ value: unknown }>(
+    `select value from public.site_settings where key = 'homepage'`,
+  );
+  const current = existing.rows[0]?.value;
+  const next = {
+    ...mergeSetting(DEFAULT_SITE_CONTENT.homepage, current),
+    heroSlides: slides,
+  };
+  await saveSiteSetting("homepage", next, actorUserId);
+  return slides;
+}
+
+export async function preserveHomepageHeroSlides(value: Record<string, unknown>) {
+  const existing = await query<{ value: unknown }>(
+    `select value from public.site_settings where key = 'homepage'`,
+  );
+  const heroSlides = parseHeroSlides(existing.rows[0]?.value);
+  return heroSlides.length > 0 ? { ...value, heroSlides } : value;
 }
 
 export async function updateHomepageSectionImage(

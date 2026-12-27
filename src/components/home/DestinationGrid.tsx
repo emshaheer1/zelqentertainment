@@ -149,7 +149,7 @@ export function DestinationGrid({ destinations }: { destinations: Destination[] 
         const art = DESTINATION_ART[country.slug];
         const featured = country.slug === "usa";
         const comingSoon = country.slug !== "usa";
-        const cardClass = `relative block h-full overflow-hidden rounded-[1.7rem] border border-white/10 ${
+        const cardClass = `relative block h-full overflow-hidden rounded-[1.7rem] border border-white/10 bg-black ${
           featured ? "min-h-[280px] lg:min-h-[432px]" : "min-h-[200px]"
         }`;
 

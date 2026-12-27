@@ -8,6 +8,7 @@ import { mediaUrl } from "@/lib/media";
 import {
   DEFAULT_SITE_CONTENT,
   mergeSetting,
+  resolveHeroSlides,
 } from "@/lib/site-content";
 import {
   getPublicArticle,
@@ -33,11 +34,7 @@ import {
   type PublicEventRow,
 } from "@/lib/queries/public";
 
-const POSTER_TONES = [
-  "from-[#17350d] via-[#219202] to-[#071104]",
-  "from-[#10240c] via-[#1b7d02] to-[#050805]",
-  "from-[#1a2f10] via-[#219202] to-[#0b0b0b]",
-];
+const POSTER_TONES = ["from-black via-zinc-950 to-black"];
 
 export type CatalogEvent = {
   id: string;
@@ -457,10 +454,11 @@ export async function getCatalogDestinations() {
 
 export async function getHomepageSettings() {
   await ready();
-  return mergeSetting(
-    DEFAULT_SITE_CONTENT.homepage,
-    await getSiteSetting("homepage"),
-  );
+  const homepage = await getSiteSetting("homepage");
+  return {
+    ...mergeSetting(DEFAULT_SITE_CONTENT.homepage, homepage),
+    heroSlides: resolveHeroSlides(homepage),
+  };
 }
 
 export async function getSiteContent() {
