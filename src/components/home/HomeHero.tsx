@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EventSearch } from "@/components/events/EventSearch";
+import { HeroFractalGlass } from "@/components/home/HeroFractalGlass";
 import { Button } from "@/components/ui/Button";
 import { DEFAULT_HERO_SLIDES } from "@/lib/site-content";
 
@@ -22,17 +23,15 @@ export function HomeHero({
   const [slide, setSlide] = useState(0);
   const heroSlides =
     slides && slides.length > 0 ? slides : [...DEFAULT_HERO_SLIDES];
+  const [glassUnsupported, setGlassUnsupported] = useState(false);
   const currentSlide = heroSlides[slide % heroSlides.length] ?? heroSlides[0];
+  const nextSlide = heroSlides[(slide + 1) % heroSlides.length];
   const headline = title
     ? title.split(/(?<=\.)\s+/).filter(Boolean)
     : HEADLINE;
   const copy =
     description ||
     "Explore concerts, music festivals, live shows and unforgettable entertainment experiences happening across the globe.";
-
-  useEffect(() => {
-    setSlide(0);
-  }, [heroSlides.join("|")]);
 
   useEffect(() => {
     if (reduceMotion || heroSlides.length < 2) {
@@ -49,27 +48,36 @@ export function HomeHero({
   return (
     <section className="relative min-h-[78vh] overflow-hidden bg-black">
       <div className="absolute inset-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={currentSlide}
-            className="absolute inset-0"
-            initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Image
-              src={currentSlide}
-              alt=""
-              fill
-              preload={slide === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-black/62" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black" />
+        {glassUnsupported ? (
+          <AnimatePresence mode="sync">
+            <motion.div
+              key={currentSlide}
+              className="absolute inset-0"
+              initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={currentSlide}
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          <HeroFractalGlass
+            src={currentSlide}
+            nextSrc={nextSlide}
+            still={Boolean(reduceMotion)}
+            onUnsupported={() => setGlassUnsupported(true)}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/15" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55),transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-60% to-black" />
       </div>
 
       <div className="relative mx-auto flex min-h-[78vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
