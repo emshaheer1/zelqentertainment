@@ -8,6 +8,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { NewsDesk } from "@/components/home/NewsDesk";
 import { StayInformedSection } from "@/components/home/StayInformedSection";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { mediaUrl } from "@/lib/media";
 import {
@@ -19,13 +20,15 @@ import {
   getHomepageSettings,
 } from "@/lib/catalog";
 
+const UPCOMING_LIMIT = 3;
+
 async function HomeContent() {
   const [settings, filters, featured, upcoming, destinations, artists, articles] =
     await Promise.all([
       getHomepageSettings(),
       getCatalogFilters(),
       getCatalogEvents({ when: "featured", pageSize: 6 }),
-      getCatalogEvents({ when: "upcoming", pageSize: 4 }),
+      getCatalogEvents({ when: "upcoming", pageSize: UPCOMING_LIMIT }),
       getCatalogDestinations(),
       getCatalogPopularArtists(),
       getCatalogArticles(6),
@@ -58,11 +61,7 @@ async function HomeContent() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <SectionHeading
-          eyebrow="Spotlight"
-          title="Featured events"
-          href="/events/featured"
-        />
+        <SectionHeading eyebrow="Spotlight" title="Featured events" />
         {featured.events.length === 0 ? (
           <p className="premium-card rounded-[1.6rem] p-8 text-sm text-zinc-400">
             Featured events will appear here soon.
@@ -79,17 +78,13 @@ async function HomeContent() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionHeading
-          eyebrow="Coming soon"
-          title="Upcoming events"
-          href="/events/upcoming"
-        />
+        <SectionHeading eyebrow="Coming soon" title="Upcoming events" />
         {upcoming.events.length === 0 ? (
           <p className="premium-card rounded-[1.6rem] p-8 text-sm text-zinc-400">
             Upcoming events will appear here soon.
           </p>
         ) : (
-          <Stagger className="grid gap-5 md:grid-cols-2">
+          <Stagger className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {upcoming.events.map((event) => (
               <StaggerItem key={event.slug}>
                 <EventCard event={event} />
@@ -97,6 +92,11 @@ async function HomeContent() {
             ))}
           </Stagger>
         )}
+        {upcoming.total >= UPCOMING_LIMIT ? (
+          <div className="mt-10 flex justify-center">
+            <Button href="/events/upcoming">Show more</Button>
+          </div>
+        ) : null}
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">

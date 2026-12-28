@@ -56,7 +56,12 @@ export function EventDirectory({
             : "No events match these filters."}
         </p>
       ) : (
-        <Stagger className={`grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3 ${isPast ? "" : "mt-8"}`}>
+        // The reveal animation runs once per mount, so new results need a new grid
+        // or their cards stay hidden.
+        <Stagger
+          key={events.map((event) => event.slug).join("|")}
+          className={`grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3 ${isPast ? "" : "mt-8"}`}
+        >
           {events.map((event) => (
             <StaggerItem key={event.slug} className="h-full">
               <EventCard event={event} linkable={linkable && !isPast} />

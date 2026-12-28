@@ -14,6 +14,8 @@ type ThemeSelectProps = {
   value?: string;
   name?: string;
   size?: "public" | "admin";
+  /** Shown while no option matches the value. Defaults to the first option. */
+  placeholder?: string;
   onChange?: (value: string) => void;
 };
 
@@ -23,6 +25,7 @@ export function ThemeSelect({
   value = "",
   name,
   size = "public",
+  placeholder,
   onChange,
 }: ThemeSelectProps) {
   const buttonId = useId();
@@ -35,7 +38,11 @@ export function ThemeSelect({
     options.findIndex((option) => option.value === selected),
   );
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
-  const current = options[selectedIndex] ?? options[0];
+  const currentLabel =
+    options.find((option) => option.value === selected)?.label ??
+    placeholder ??
+    options[0]?.label ??
+    "";
   const compact = size === "admin";
 
   useEffect(() => {
@@ -90,7 +97,7 @@ export function ThemeSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={`${label}: ${current?.label ?? ""}`}
+        aria-label={`${label}: ${currentLabel}`}
         className={`flex w-full items-center justify-between gap-3 border text-left text-white transition-colors ${
           compact
             ? "mt-1.5 h-9 rounded-lg px-2.5 text-xs"
@@ -135,7 +142,7 @@ export function ThemeSelect({
           }
         }}
       >
-        <span className="truncate">{current?.label}</span>
+        <span className="truncate">{currentLabel}</span>
         <ChevronDown
           className={`shrink-0 text-white/70 transition-transform ${
             compact ? "h-3.5 w-3.5" : "h-4 w-4"

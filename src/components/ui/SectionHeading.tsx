@@ -30,7 +30,7 @@ export function SectionHeading({
       {href ? (
         <Link
           href={href}
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-[var(--brand-lime)] hover:text-[var(--brand-lime-bright)]"
+          className="inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full text-sm font-medium text-[var(--brand-lime)] transition-[padding,background-color,color] duration-300 ease-out hover:bg-[var(--brand-lime-deep)] hover:px-5 hover:text-white focus-visible:bg-[var(--brand-lime-deep)] focus-visible:px-5 focus-visible:text-white motion-reduce:transition-none"
         >
           {actionLabel}
           <ArrowUpRight className="h-4 w-4" />

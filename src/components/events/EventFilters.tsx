@@ -65,11 +65,10 @@ export function EventFilters({
         name="when"
         label="When"
         value={when}
+        placeholder="Select"
         options={[
-          { value: "", label: "Featured & upcoming" },
-          { value: "featured", label: "Featured (verified)" },
-          { value: "upcoming", label: "Upcoming (announced)" },
-          { value: "past", label: "Past" },
+          { value: "upcoming", label: "Upcoming" },
+          { value: "featured", label: "Featured" },
         ]}
       />
       <button

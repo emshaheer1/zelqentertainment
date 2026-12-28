@@ -7,6 +7,7 @@ type FilterSelectProps = {
   label: string;
   value?: string;
   options: ThemeSelectOption[];
+  placeholder?: string;
 };
 
 export function FilterSelect({
@@ -14,6 +15,7 @@ export function FilterSelect({
   label,
   value = "",
   options,
+  placeholder,
 }: FilterSelectProps) {
   return (
     <ThemeSelect
@@ -21,6 +23,7 @@ export function FilterSelect({
       label={label}
       value={value}
       options={options}
+      placeholder={placeholder}
       size="public"
     />
   );
