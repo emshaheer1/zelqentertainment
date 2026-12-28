@@ -9,15 +9,18 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ArtistsDirectoryGrid({
   artists,
+  instant = false,
 }: {
   artists: CatalogArtist[];
+  /** Skips the reveal animation, so search results appear while typing. */
+  instant?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.ul
       className="artists-directory-row"
-      initial={reduceMotion ? false : "hidden"}
+      initial={reduceMotion || instant ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.08 }}
       variants={{
