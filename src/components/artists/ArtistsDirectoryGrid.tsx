@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArtistAvatar } from "@/components/artists/ArtistAvatar";
@@ -10,21 +9,14 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ArtistsDirectoryGrid({
   artists,
-  columns,
 }: {
   artists: CatalogArtist[];
-  columns?: number;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.ul
       className="artists-directory-row"
-      style={
-        {
-          "--artists-count": Math.max(columns ?? artists.length, 1),
-        } as CSSProperties
-      }
       initial={reduceMotion ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.08 }}
